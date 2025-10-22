@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: adminer
+spec:
+  
+  selector:
+    matchLabels:
+      app: adminer
+      tier: frontend-admin
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app:  adminer
+        tier: frontend-admin
+    spec:
+      containers:
+        - name: adminer
+          image: adminer:latest
+          ports:
+            - containerPort: 8080
+        
